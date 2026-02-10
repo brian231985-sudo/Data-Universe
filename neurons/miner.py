@@ -531,10 +531,11 @@ class Miner:
             )
             self.s3_partitioned_thread.start()
 
-            self.on_demand_thread = threading.Thread(
-                target=self.run_on_demand, daemon=True
-            )
-            self.on_demand_thread.start()
+            # TEMPORARY: Disabled on-demand jobs for testnet (API only supports mainnet netuid 13)
+            # self.on_demand_thread = threading.Thread(
+            #     target=self.run_on_demand, daemon=True
+            # )
+            # self.on_demand_thread.start()
 
             self.is_running = True
             bt.logging.debug("Started")
@@ -550,7 +551,8 @@ class Miner:
             self.compressed_index_refresh_thread.join(5)
             self.s3_partitioned_thread.join(5)
             self.lookup_thread.join(5)
-            self.on_demand_thread.join(5)
+            # TEMPORARY: Disabled on-demand jobs for testnet
+            # self.on_demand_thread.join(5)
 
             self.is_running = False
             bt.logging.debug("Stopped")
